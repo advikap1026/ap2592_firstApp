@@ -183,3 +183,16 @@
     border-right-color: var(--border);
   }
 }
+
+
+.post-image {
+  width: 200px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}

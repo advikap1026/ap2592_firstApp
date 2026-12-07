@@ -1,31 +1,155 @@
 import './App.css'
+// import { useState } from "react";
 
-function Post(param) {
+import { useState, useEffect } from "react";
+
+function Post(props){
+  const[likes, setLikes] = useState(0); 
+  useEffect(() => {
+    console.log(props.title + " now has " + likes + " likes");
+  }, [likes]);
+
   return (
     <div>
-      <h2>{param.title}</h2>
-      <p>{param.content}</p>
+      <h2>{props.title}</h2>
+      <img className="post-image" src={props.image} alt={props.title} />
+      <p>{props.caption}</p>
+
+      <button className="like-button" onClick={() => setLikes(likes + 1)}>
+        Like: {likes}
+      </button>
+    </div>
+  )
+}
+
+function Profile(props){
+  return(
+    <div>
+     
+      <h2 style={{ color: "black", textAlign: "center" }}>{props.name}</h2>
+      <p className="profile-bio">
+        {props.bio}
+      </p>
     </div>
   )
 }
 
 function App() {
-  return (
-    <div>
-      <h1>My Social Feed</h1>
-      <button onClick={() => alert("Advika Prashanth")}>Name</button>
 
-      <Post title="First Post" content="Hello world!" />
-      <Post title="Update" content="Software" />
-      <Post title="Cornell" content="EWH" />
+  return(
+    <div id = "center">
+      <section>
+        <h1 style={{ color: "black", textAlign: "center", backgroundColor: "lightblue", padding: "16px" }}>
+          social media page
+        </h1>
+      </section>
 
-      <Post title="about me!" content = "hi! i'm advika and im a CS major. I also have a dog!" /> 
+      <section>
+        <Profile 
+          name = "Advika Prashanth"
+          bio = "bay area | cornell university '30"
+        />
+      </section>
+
+      <section>
+        <div className="posts-grid">
+          
+
+          <Post 
+            title = "my dog"
+            caption = "this is my dog zoey!"
+            image = "/IMG_8237.png"
+          />
+
+          <Post 
+            title = "my friends"
+            caption = "at the beach!"
+            image = "/IMG_0462.png"
+          />
+
+          <Post 
+            title = "my hometown"
+            caption = "I am from the bay area, specifically Saratoga CA."
+            image = "/sf.png"
+          />
+
+          <Post 
+            title = "my hobbies"
+            caption = "i like to play tennis"
+            image = "/tennis.png"
+          />
+        </div>
+      </section>
+      <footer>Made by Advika Prashanth · Cornell EWH 2026</footer>
 
     </div>
+
+
+
+
   )
+
+  //const [count, setCount] = useState(0);
+
+  // useEffect(() => {
+  //   console.log("Count changed:", count);
+  // }, [count]);
+
+  // return (
+  //   <div>
+  //     <h1>{count}</h1>
+  //     <button onClick={() => setCount(count + 1)}>
+  //       Click me
+  //     </button>
+  //   </div>
+  // );
 }
 
-export default App
+export default App;
+
+
+// function App() {
+//   const [count, setCount] = useState(0);
+
+//   return (
+//     <div>
+//       <h1>{count}</h1>
+//       <button onClick={() => setCount(count + 1)}>
+//         Click me
+//       </button>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+// function Post(param) {
+//   return (
+//     <div>
+//       <h2>{param.title}</h2>
+//       <p>{param.content}</p>
+//     </div>
+//   )
+// }
+
+// function App() {
+//   return (
+//     <div>
+//       <h1>My Social Feed</h1>
+//       <button onClick={() => alert("Advika Prashanth")}>Name</button>
+
+//       <Post title="First Post" content="Hello world!" />
+//       <Post title="Update" content="Software" />
+//       <Post title="Cornell" content="EWH" />
+
+//       <Post title="about me!" content = "hi! i'm advika and im a CS major. I also have a dog!" /> 
+
+//     </div>
+//   )
+// }
+
+// export default App
 
 
 
